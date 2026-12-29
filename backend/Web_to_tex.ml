@@ -364,6 +364,8 @@ let chunkid_of_def_opt hchunkid_of_def hkey_to_def (s : string) : chunkid option
           spf "enum [[%s]]" s;
           spf "constant [[%s]]" s;
           spf "type [[%s]]" s;
+          (* claude: OCaml's toplevel code, let () = ..., [<Main._1>] *)
+          spf "toplevel [[%s]]" s;
         ] |> List.map (fun x -> [x; x ^ "(arm)"]) |> List.flatten
         in
         s, name_candidates
